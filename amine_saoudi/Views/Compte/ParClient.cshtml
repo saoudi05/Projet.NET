@@ -1,0 +1,50 @@
+@model IEnumerable<Compte>
+@{
+    ViewData["Title"] = "Comptes du Client";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2> Comptes du Client</h2>
+    <div>
+        <a asp-controller="Compte" asp-action="Create" class="btn btn-success me-2"> Ajouter Compte</a>
+        <a asp-controller="Client" asp-action="Index" class="btn btn-secondary"> Retour</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">Ce client n'a aucun compte pour le moment.</div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-info">
+                    <tr>
+                        <th># Compte</th>
+                        <th>Date de création</th>
+                        <th>Solde</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var compte in Model)
+                    {
+                        <tr>
+                            <td><strong>@compte.Id</strong></td>
+                            <td>@compte.DateCreation.ToString("dd/MM/yyyy")</td>
+                            <td class="fw-bold text-success">@compte.Solde.ToString("N2") MAD</td>
+                            <td>
+                                <a asp-action="Solde" asp-route-id="@compte.Id"
+                                   class="btn btn-sm btn-outline-primary">
+                                     Voir Solde
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

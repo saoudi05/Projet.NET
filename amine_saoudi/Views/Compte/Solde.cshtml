@@ -1,0 +1,29 @@
+@model Compte
+@{
+    ViewData["Title"] = "Solde du Compte";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-primary">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"> Détail du Compte #@Model.Id</h4>
+            </div>
+            <div class="card-body text-center">
+                <p class="text-muted mb-1">Client</p>
+                <h5>@Model.Client?.Nom</h5>
+                <hr />
+                <p class="text-muted mb-1">Date de création</p>
+                <p>@Model.DateCreation.ToString("dd/MM/yyyy")</p>
+                <hr />
+                <p class="text-muted mb-1">Solde actuel</p>
+                <h2 class="text-success fw-bold">@Model.Solde.ToString("N2") MAD</h2>
+            </div>
+            <div class="card-footer text-center">
+                <a asp-action="ParClient" asp-route-idClient="@Model.ClientId" class="btn btn-outline-primary">
+                     Retour aux comptes
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

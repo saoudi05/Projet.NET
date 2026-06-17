@@ -1,0 +1,53 @@
+@model IEnumerable<Client>
+@{
+    ViewData["Title"] = "Liste des Clients";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2> Liste des Clients</h2>
+    <a asp-action="Create" class="btn btn-success"> Ajouter un Client</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Aucun client enregistré pour le moment.</div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-primary">
+                    <tr>
+                        <th>#</th>
+                        <th>Nom</th>
+                        <th>Login</th>
+                        <th>Nb. Comptes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var client in Model)
+                    {
+                        <tr>
+                            <td>@client.Id</td>
+                            <td><strong>@client.Nom</strong></td>
+                            <td>@client.Log</td>
+                            <td><span class="badge bg-secondary">@client.Comptes.Count</span></td>
+                            <td>
+                                <a asp-controller="Compte" asp-action="ParClient" asp-route-idClient="@client.Id"
+                                   class="btn btn-sm btn-outline-primary">
+                                     Voir Comptes
+                                </a>
+                                <a asp-controller="Compte" asp-action="Create"
+                                   class="btn btn-sm btn-outline-success">
+                                     Compte
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
